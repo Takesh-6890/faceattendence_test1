@@ -1,0 +1,23 @@
+# Add these imports at the top
+import sys
+import os
+
+# Add this path configuration
+def resource_path(relative_path):
+    try:
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
+
+# Modify database connection
+conn = sqlite3.connect(resource_path("attendance.db"), check_same_thread=False)
+
+# Modify Flask template rendering
+@app.route('/dashboard')
+def dashboard():
+    if 'user' not in session:
+        return redirect('/')
+    cursor.execute("SELECT * FROM attendance")
+    records = cursor.fetchall()
+    return render_template(resource_path("templates/dashboard.html"), records=records)

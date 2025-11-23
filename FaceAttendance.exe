@@ -1,0 +1,17 @@
+# Add these imports
+import sys
+import os
+
+# Path configuration
+def resource_path(relative_path):
+    try:
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
+
+# Modified KNOWN_FACES_DIR path
+KNOWN_FACES_DIR = resource_path("AI_tool/known_faces")
+
+# Modified database connection
+conn = sqlite3.connect(resource_path("attendance.db"))
